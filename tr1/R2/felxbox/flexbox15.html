@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CUBIX</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header{
+    background:#e9b08c;
+    padding:15px;
+    display:flex;
+    align-items:center;
+}
+header img{
+    width:40px;
+    margin-right:10px;
+}
+nav{
+    background:#ff5a00;
+    padding:10px;
+}
+nav a{
+    color:white;
+    margin-right:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#eee;
+    padding:40px;
+}
+.hero h1{
+    color:#666;
+}
+.hero img{
+    width:400px;
+}
+
+/* PRODUCTOS */
+.productos{
+    display:flex;
+    justify-content:space-around;
+    padding:20px;
+    background:#ddd;
+}
+.card{
+    background:white;
+    width:200px;
+    text-align:center;
+    padding:15px;
+    box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+.card img{
+    width:80px;
+}
+.precio{
+    margin:10px 0;
+}
+.carrito{
+    width:25px;
+}
+
+/* REDES */
+.redes{
+    text-align:center;
+    padding:15px;
+}
+.redes img{
+    width:30px;
+    margin:5px;
+}
+
+/* FOOTER */
+footer{
+    background:#e5d6cc;
+    padding:30px;
+    display:flex;
+    justify-content:space-around;
+}
+footer div{
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="img/logo.png">
+    <h2>CUBIX</h2>
+</header>
+
+<nav>
+    <a href="#">Flexbox</a>
+    <a href="#">CSS</a>
+    <a href="#">Imágenes</a>
+    <a href="#">Info</a>
+</nav>
+
+<section class="hero">
+    <h1>Surface Pro 4</h1>
+    <img src="img/surface.png">
+</section>
+
+<section class="productos">
+
+    <div class="card">
+        <img src="img/raton.png">
+        <p>Logitech B100 Ratón Negro</p>
+        <p class="precio">8,75 €</p>
+        <img class="carrito" src="img/carrito.png">
+    </div>
+
+    <div class="card">
+        <img src="img/monitor.png">
+        <p>Asus MX279H 27" LED IPS</p>
+        <p class="precio">285 €</p>
+        <img class="carrito" src="img/carrito.png">
+    </div>
+
+    <div class="card">
+        <img src="img/disco.png">
+        <p>WD My Book 4TB</p>
+        <p class="precio">150 €</p>
+        <img class="carrito" src="img/carrito.png">
+    </div>
+
+    <div class="card">
+        <img src="img/macbook.png">
+        <p>Apple MacBook Pro Core</p>
+        <p class="precio">1.119 €</p>
+        <img class="carrito" src="img/carrito.png">
+    </div>
+
+</section>
+
+<div class="redes">
+    <img src="img/facebook.png">
+    <img src="img/blogger.png">
+    <img src="img/google.png">
+    <img src="img/whatsapp.png">
+    <img src="img/twitter.png">
+    <img src="img/youtube.png">
+</div>
+
+<footer>
+
+    <div>
+        <h4>POR QUÉ COMPRAR</h4>
+        <p>Formas de pago</p>
+        <p>Gastos de envío</p>
+        <p>Opiniones de clientes</p>
+    </div>
+
+    <div>
+        <h4>QUIENES SOMOS</h4>
+        <p>Quiénes somos</p>
+        <p>Nuestras tiendas</p>
+        <p>Garantías</p>
+    </div>
+
+    <div>
+        <h4>CONTACTAR</h4>
+        <p>Aviso legal</p>
+        <p>Política e cookies</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

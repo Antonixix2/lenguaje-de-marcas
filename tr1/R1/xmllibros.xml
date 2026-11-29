@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<libros>
+    <libro>
+        <titulo>Binoomo</titulo>
+        <isbn>14524</isbn>
+        <autor>Juan</autor>
+        <tema>Misterio</tema>
+    </libro>
+    <libro>
+        <titulo>Fiumba</titulo>
+        <isbn>78451</isbn>
+        <autor>Pepe</autor>
+        <tema>Acción</tema>
+    </libro>
+    <libro>
+        <titulo>BlaBlaBla</titulo>
+        <isbn>45126</isbn>
+        <autor>Ismael</autor>
+        <tema>Conversación</tema>
+    </libro>
+</libros>

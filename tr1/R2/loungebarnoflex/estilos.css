@@ -1,0 +1,120 @@
+@font-face {
+    font-family: "Vampire";
+    src: url("fonts/vampire.ttf");
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("fotos/fondo.jpg");
+    background-size: cover;
+}
+
+#pagina {
+    width: 900px;
+    margin: 20px auto;
+    background-color: #e6e6e6;
+}
+
+.banner {
+    width: 100%;
+    display: block;
+}
+
+nav {
+    background-color: #b30000;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline-block;
+}
+
+nav ul li a {
+    display: block;
+    padding: 15px 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    background-color: #800000;
+}
+
+footer {
+    height: 40px;
+    background-color: #b30000;
+}
+
+.concepto,
+.horario,
+.ubicacion,
+.contacto {
+    padding: 20px;
+    overflow: hidden;
+}
+
+.texto {
+    width: 55%;
+    float: left;
+}
+
+.imagen,
+.mapa {
+    width: 40%;
+    float: right;
+}
+
+.imagen img,
+.mapa img {
+    width: 100%;
+}
+
+h2 {
+    font-family: "Vampire";
+    color: #b30000;
+    text-align: left;
+    margin-top: 10px;
+}
+
+p {
+    text-align: justify;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.destacado {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #7a0000;
+}
+
+.carta {
+    padding: 20px;
+    overflow: hidden;
+}
+
+.columna {
+    width: 45%;
+    float: left;
+    margin-right: 5%;
+}
+
+.columna:last-child {
+    margin-right: 0;
+}
+
+section img {
+    width: 100%;
+}
+
+section {
+    padding: 0 0 20px 0;
+}

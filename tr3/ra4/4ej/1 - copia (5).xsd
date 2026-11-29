@@ -1,0 +1,17 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <xsd:element name="listacodigos">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="codigo" type="tipoCodigo" maxOccurs="unbounded"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:simpleType name="tipoCodigo">
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[A-Z]{3}[0-9][A-Z]{2}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+</xsd:schema>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flexbox wrap</title>
+
+<style>
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: Verdana, serif;
+}
+
+header {
+    height: 70px;
+    line-height: 70px;
+    padding-left: 40px;
+
+    background: #333334;
+    color: #FFFFFF;
+
+    font-size: 3em;
+    font-weight: bold;
+
+    margin-bottom: 50px;
+}
+
+section {
+    padding: 20px;
+}
+
+article {
+    display: flex;
+    margin-top: 10px;
+    background: #CCC;
+}
+
+#no-wrap {
+    flex-wrap: nowrap;
+}
+
+#wrap {
+    flex-wrap: wrap;
+}
+
+img {
+    border: dashed 1px #555;
+    margin: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>Flexbox - Catalogo de imágenes</header>
+
+<section>
+
+    <h3>flex-wrap: nowrap;</h3>
+    <article id="no-wrap">
+        <img src="img/img1.png">
+        <img src="img/img2.png">
+        <img src="img/img3.png">
+        <img src="img/img4.png">
+        <img src="img/img5.png">
+        <img src="img/img6.png">
+        <img src="img/img1.png">
+        <img src="img/img2.png">
+        <img src="img/img3.png">
+    </article>
+
+    <h3>flex-wrap: wrap;</h3>
+    <article id="wrap">
+        <img src="img/img1.png">
+        <img src="img/img2.png">
+        <img src="img/img3.png">
+        <img src="img/img4.png">
+        <img src="img/img5.png">
+        <img src="img/img6.png">
+        <img src="img/img1.png">
+        <img src="img/img2.png">
+        <img src="img/img3.png">
+    </article>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Botonera JavaScript</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+h1{
+    text-align: center;
+}
+.contenedor{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 900px;
+    margin: auto;
+}
+button{
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+#resultado{
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border: 1px solid #ccc;
+    min-height: 120px;
+    white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ejercicios JavaScript</h1>
+
+<div class="contenedor">
+<button onclick="cambiarColor()">Cambiar fondo</button>
+<button onclick="sumarNumeros()">Suma numérica</button>
+<button onclick="concatenar()">Concatenación</button>
+<button onclick="convertirNumero()">parseInt incorrecto</button>
+<button onclick="parsearTexto()">parseInt parcial</button>
+<button onclick="verTipo()">Ver typeof</button>
+<button onclick="mayorEdad()">Mayor de edad</button>
+<button onclick="evaluarDia()">Switch día</button>
+<button onclick="parImpar()">Par o impar</button>
+<button onclick="evaluarNota()">Nota final</button>
+<button onclick="tablaCinco()">Tabla del 5</button>
+<button onclick="comparaciones()">Comparaciones</button>
+<button onclick="usarFuncion()">Función ejemplo</button>
+<button onclick="arrayAlumnos()">Array objetos</button>
+<button onclick="recorrerNumeros()">Recorrer array</button>
+<button onclick="modificarFrutas()">Modificar frutas</button>
+<button onclick="lenguajesObjeto()">Objeto coche</button>
+<button onclick="productosLista()">Push y pop</button>
+<button onclick="alerta()">Mostrar alerta</button>
+<button onclick="dobleNumero()">Función doble</button>
+</div>
+
+<div id="resultado">Aquí aparecerán los resultados...</div>
+
+<script>
+function mostrar(texto){
+    document.getElementById("resultado").textContent = texto;
+}
+
+// 1 Cambiar color
+function cambiarColor(){
+    document.body.style.backgroundColor = "lightblue";
+    mostrar("Color cambiado a azul claro");
+}
+
+// 2 Suma real
+function sumarNumeros(){
+    let a = Number(prompt("Introduce el primer número"));
+    let b = Number(prompt("Introduce el segundo número"));
+    mostrar("Resultado: " + (a + b));
+}
+
+// 3 Concatenación
+function concatenar(){
+    let a = "10";
+    let b = "5";
+    mostrar("Resultado de concatenar: " + (a + b));
+}
+
+// 4 parseInt incorrecto
+function convertirNumero(){
+    let texto = "hola";
+    let numero = parseInt(texto);
+    mostrar("Resultado: " + numero);
+}
+
+// 5 parseInt parcial
+function parsearTexto(){
+    let valor = "123abc";
+    let numero = parseInt(valor);
+    mostrar("Resultado: " + numero);
+}
+
+// 6 typeof
+function verTipo(){
+    let texto = "hola";
+    mostrar("Tipo de dato: " + typeof texto);
+}
+
+// 7 if edad
+function mayorEdad(){
+    let edad = Number(prompt("Introduce tu edad"));
+    if(edad >= 18){
+        mostrar("Mayor de edad");
+    } else {
+        mostrar("Menor de edad");
+    }
+}
+
+// 8 switch
+function evaluarDia(){
+    let dia = prompt("Introduce un día");
+    switch(dia){
+        case "lunes":
+            mostrar("Inicio de semana");
+            break;
+        case "viernes":
+            mostrar("Fin de semana cercano");
+            break;
+        default:
+            mostrar("Día normal");
+    }
+}
+
+// 9 Par o impar
+function parImpar(){
+    let numero = Number(prompt("Número"));
+    if(numero % 2 === 0){
+        mostrar("Es par");
+    } else {
+        mostrar("Es impar");
+    }
+}
+
+// 10 Nota
+function evaluarNota(){
+    let nota = Number(prompt("Nota"));
+    if(nota >= 9) mostrar("Sobresaliente");
+    else if(nota >= 7) mostrar("Notable");
+    else if(nota >= 5) mostrar("Aprobado");
+    else mostrar("Suspenso");
+}
+
+// 11 Tabla del 5
+function tablaCinco(){
+    let texto = "";
+    for(let i=1;i<=10;i++){
+        texto += "5 x " + i + " = " + (5*i) + "\n";
+    }
+    mostrar(texto);
+}
+
+// 12 Comparaciones
+function comparaciones(){
+    let x = "5";
+    let y = 5;
+    mostrar(
+        "x == y: " + (x == y) + "\n" +
+        "x === y: " + (x === y)
+    );
+}
+
+// 13 Función simple
+function usarFuncion(){
+    function ejemplo(){
+        return "Hola";
+    }
+    mostrar(ejemplo());
+}
+
+// 14 Array objetos
+function arrayAlumnos(){
+    let alumnos = [
+        {nombre:"Ana",nota:8},
+        {nombre:"Luis",nota:6},
+        {nombre:"Marta",nota:9}
+    ];
+
+    let texto="";
+    alumnos.forEach(a=>{
+        texto += a.nombre + " tiene nota " + a.nota + "\n";
+    });
+    mostrar(texto);
+}
+
+// 15 Recorrer array
+function recorrerNumeros(){
+    let numeros=[10,20,30];
+    let texto="";
+    for(let i=0;i<numeros.length;i++){
+        texto+=numeros[i]+"\n";
+    }
+    mostrar(texto);
+}
+
+// 16 Modificar frutas
+function modificarFrutas(){
+    let frutas=["manzana","banana","naranja"];
+    frutas.shift();
+    frutas.unshift("manzana","uva");
+    mostrar(frutas.join(", "));
+}
+
+// 17 Objeto
+function lenguajesObjeto(){
+    let coche={
+        marca:"Ford",
+        modelo:"Fiesta",
+        año:2018
+    };
+    mostrar("Marca: "+coche.marca+"\nModelo: "+coche.modelo);
+}
+
+// 18 Push y pop
+function productosLista(){
+    let productos=[];
+    productos.push("camisa");
+    productos.push("zapatos");
+    productos.pop();
+    mostrar(productos.join(", "));
+}
+
+// 19 Alert
+function alerta(){
+    alert("Hola. Este es un mensaje de alerta.");
+}
+
+// 20 Función doble
+function dobleNumero(){
+    let n=Number(prompt("Número"));
+    function doble(x){ return x*2; }
+    mostrar("Doble: "+doble(n));
+}
+</script>
+
+</body>
+</html>

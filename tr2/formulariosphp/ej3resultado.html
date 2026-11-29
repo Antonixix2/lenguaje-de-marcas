@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado de inscripción</title>
+</head>
+<body>
+
+<?php
+
+$nombre = $_POST['nombre'] ?? '';
+$email = $_POST['email'] ?? '';
+$turno = $_POST['turno'] ?? '';
+$modalidad = $_POST['modalidad'] ?? '';
+$asignaturas = $_POST['asignaturas'] ?? [];
+$observaciones = $_POST['observaciones'] ?? '';
+
+if (count($asignaturas) < 3) {
+    echo "<p>Error: debes seleccionar al menos 3 asignaturas.</p>";
+    echo "<a href='ej3.html'>Volver</a>";
+    exit;
+}
+
+echo "<h2>Inscripción realizada</h2>";
+
+echo "<p><strong>Nombre:</strong> $nombre</p>";
+echo "<p><strong>Email:</strong> $email</p>";
+echo "<p><strong>Turno:</strong> $turno</p>";
+echo "<p><strong>Modalidad:</strong> $modalidad</p>";
+
+echo "<p><strong>Asignaturas:</strong></p>";
+echo "<ul>";
+foreach ($asignaturas as $asignatura) {
+    echo "<li>$asignatura</li>";
+}
+echo "</ul>";
+
+echo "<p><strong>Observaciones:</strong></p>";
+echo "<p>$observaciones</p>";
+
+?>
+
+</body>
+</html>

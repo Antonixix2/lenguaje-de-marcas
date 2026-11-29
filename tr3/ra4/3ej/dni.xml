@@ -1,0 +1,9 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:element name="dni" type="tipoDNI"/>
+    
+    <xsd:simpleType name="tipoDNI">
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="\d{7,8}[A-Za-z]"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+</xsd:schema>

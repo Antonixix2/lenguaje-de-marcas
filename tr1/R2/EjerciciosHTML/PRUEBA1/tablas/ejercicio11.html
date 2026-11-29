@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 3px double blue; /* borde doble azul */
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<table>
+    <tr>
+        <td>celda1 normal</td>
+        <td>celda2 normal</td>
+        <td colspan="2">celda3 combinada2</td>
+    </tr>
+
+    <tr>
+        <td>celda4 normal</td>
+        <td colspan="2">celda5 combinada2</td>
+        <td rowspan="2">celda6 combinada2</td>
+    </tr>
+
+    <tr>
+        <td rowspan="3">celda7 combinada3</td>
+        <td>celda8 normal</td>
+        <td>celda9 normal</td>
+    </tr>
+
+    <tr>
+        <td colspan="3">celda10 combinada3</td>
+    </tr>
+
+    <tr>
+        <td colspan="3">celda11 combinada3</td>
+    </tr>
+</table>
+
+</body>
+</html>

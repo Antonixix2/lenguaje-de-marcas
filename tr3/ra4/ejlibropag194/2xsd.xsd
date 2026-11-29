@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="vivero">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="especie" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="nombre" type="xs:string"/>
+                            <xs:element name="precio">
+                                <xs:complexType>
+                                    <xs:simpleContent>
+                                        <xs:extension base="xs:decimal">
+                                            <xs:attribute name="moneda" type="xs:string" use="required"/>
+                                        </xs:extension>
+                                    </xs:simpleContent>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="variedad" type="xs:string"/>
+                            <xs:element name="origen" type="xs:string"/>
+                            <xs:element name="color_fruto" type="xs:string" maxOccurs="unbounded"/>
+                            <xs:element name="otros_datos">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="maduración" type="xs:string"/>
+                                        <xs:element name="riego" type="xs:string"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="siembra" type="xs:gYear" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE videojuegos SYSTEM "videojuegos.dtd">
+<videojuegos>
+    <videojuego anyo="2020">
+        <titulo>The Last of Us Part II</titulo>
+        <genero>Aventura de acción</genero>
+        <imagenes>
+            <imagen>https://upload.wikimedia.org/wikipedia/en/thumb/4/4f/TLOU_P2_Box_Art_2.png/250px-TLOU_P2_Box_Art_2.png</imagen>
+        </imagenes>
+        <descripcion>Videojuego de acción y aventura ambientado en un mundo postapocalíptico.</descripcion>
+        <precio>69.99</precio>
+        <precioConDescuento>49.99</precioConDescuento>
+        <unidadesEnStock>35</unidadesEnStock>
+        <unidadesVendidas>1200</unidadesVendidas>
+        <valorTotalOpiniones>4.6</valorTotalOpiniones>
+        <opiniones>
+            <opinion>
+                <autor>Ana García</autor>
+                <fecha>2025-02-14</fecha>
+                <nota>5</nota>
+                <texto>Historia muy intensa y gráficos espectaculares.</texto>
+            </opinion>
+            <opinion>
+                <autor>Carlos Pérez</autor>
+                <fecha>2025-02-20</fecha>
+                <nota>4</nota>
+                <texto>Muy buen juego, aunque algunos momentos son algo lentos.</texto>
+            </opinion>
+        </opiniones>
+    </videojuego>
+
+    <videojuego anyo="2022">
+        <titulo>Elden Ring</titulo>
+        <genero>Rol de acción</genero>
+        <imagenes>
+            <imagen>https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/Elden_Ring_Box_art.jpg/250px-Elden_Ring_Box_art.jpg</imagen>
+        </imagenes>
+        <descripcion>Juego de mundo abierto de fantasía con combates exigentes y exploración libre.</descripcion>
+        <precio>59.99</precio>
+        <precioConDescuento>44.99</precioConDescuento>
+        <unidadesEnStock>20</unidadesEnStock>
+        <unidadesVendidas>980</unidadesVendidas>
+        <valorTotalOpiniones>4.8</valorTotalOpiniones>
+        <opiniones>
+            <opinion>
+                <autor>Lucía Martín</autor>
+                <fecha>2025-03-01</fecha>
+                <nota>5</nota>
+                <texto>Uno de los mejores juegos que he jugado nunca.</texto>
+            </opinion>
+            <opinion>
+                <autor>Javier López</autor>
+                <fecha>2025-03-03</fecha>
+                <nota>4</nota>
+                <texto>Gran dificultad y un mundo muy bien diseñado.</texto>
+            </opinion>
+            <opinion>
+                <autor>María Torres</autor>
+                <fecha>2025-03-05</fecha>
+                <nota>5</nota>
+                <texto>Explorar cada zona ha sido una experiencia increíble.</texto>
+            </opinion>
+        </opiniones>
+    </videojuego>
+
+    <videojuego anyo="2023">
+        <titulo>Super Mario Bros. Wonder</titulo>
+        <genero>Plataformas</genero>
+        <imagenes>
+            <imagen>https://upload.wikimedia.org/wikipedia/en/thumb/a/a3/Mariowonder.png/250px-Mariowonder.png</imagen>
+        </imagenes>
+        <descripcion>Un plataformas colorido y divertido con mecánicas nuevas y creativas.</descripcion>
+        <precio>59.99</precio>
+        <precioConDescuento>52.99</precioConDescuento>
+        <unidadesEnStock>50</unidadesEnStock>
+        <unidadesVendidas>1500</unidadesVendidas>
+        <valorTotalOpiniones>4.7</valorTotalOpiniones>
+        <opiniones>
+            <opinion>
+                <autor>Pedro Sánchez</autor>
+                <fecha>2025-01-10</fecha>
+                <nota>5</nota>
+                <texto>Muy entretenido y perfecto para jugar en familia.</texto>
+            </opinion>
+            <opinion>
+                <autor>Elena Ruiz</autor>
+                <fecha>2025-01-12</fecha>
+                <nota>4</nota>
+                <texto>Divertido, con niveles muy originales.</texto>
+            </opinion>
+        </opiniones>
+    </videojuego>
+</videojuegos>

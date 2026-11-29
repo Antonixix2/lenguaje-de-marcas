@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscripción a curso</title>
+</head>
+<body>
+
+<form method="post" action="ej3resultado.html">
+
+    <label for="nombre">Nombre</label><br>
+    <input id="nombre" name="nombre" required minlength="2"><br><br>
+
+    <label for="email">Email</label><br>
+    <input id="email" name="email" type="email" required><br><br>
+
+    <label>Turno</label><br>
+    <input type="radio" name="turno" value="manana" required> Mañana<br>
+    <input type="radio" name="turno" value="tarde"> Tarde<br><br>
+
+    <label>Modalidad</label><br>
+    <input type="radio" name="modalidad" value="presencial" required> Presencial<br>
+    <input type="radio" name="modalidad" value="online"> Online<br><br>
+
+    <label>Asignaturas (mínimo 3)</label><br>
+    <input type="checkbox" name="asignaturas[]" value="programacion" required> Programación<br>
+    <input type="checkbox" name="asignaturas[]" value="bases_datos" required> Bases de datos<br>
+    <input type="checkbox" name="asignaturas[]" value="sistemas" required> Sistemas<br>
+    <input type="checkbox" name="asignaturas[]" value="entornos"> Entornos de desarrollo<br>
+    <input type="checkbox" name="asignaturas[]" value="lenguajes_marcas"> Lenguajes de marcas<br><br>
+
+    <label for="observaciones">Observaciones</label><br>
+    <textarea id="observaciones" name="observaciones" minlength="20" required></textarea><br><br>
+
+    <button type="submit">Inscribirse</button>
+    <button type="reset">Limpiar</button>
+
+</form>
+
+</body>
+</html>

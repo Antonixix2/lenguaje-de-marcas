@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MiniTwitter</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div id="zonaLogin">
+  <h2>Acceso</h2>
+
+  <input id="usuario" placeholder="Usuario"><br><br>
+
+  <input id="clave" type="password" placeholder="Contraseña"><br><br>
+
+  <button onclick="registrar()">Registrarse</button>
+  <button onclick="iniciarSesion()">Entrar</button>
+</div>
+
+<div id="zonaApp" style="display:none">
+  <h2>MiniTwitter</h2>
+
+  <button onclick="cerrarSesion()">Salir</button>
+  <button onclick="exportarJSON()">Exportar JSON</button>
+<button onclick="borrarTodo()">BORRAR TODO</button>
+
+  <h3>¿What are you doing now?</h3>
+  <input id="texto" placeholder="¿What are you doing now?"><br><br>
+  <button onclick="publicar()">Publicar</button>
+  <div id="timeline"></div>
+</div>
+
+<script>
+
+let usuarioActual = null;
+
+function obtenerUsuarios(){
+  return JSON.parse(localStorage.getItem('usuarios') || '{}');
+}
+
+function guardarUsuarios(usuarios){
+  localStorage.setItem('usuarios', JSON.stringify(usuarios));
+}
+
+function registrar(){
+  let usuarios = obtenerUsuarios();
+
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u]){
+    alert('El usuario ya existe');
+    return;
+  }
+
+  usuarios[u] = { clave: c };
+  guardarUsuarios(usuarios);
+
+  alert('Usuario creado');
+}
+
+function iniciarSesion(){
+  let usuarios = obtenerUsuarios();
+
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u] && usuarios[u].clave === c){
+    usuarioActual = u;
+    mostrarApp();
+  } else {
+    alert('Credenciales incorrectas');
+  }
+}
+
+function cerrarSesion(){
+  usuarioActual = null;
+
+  document.getElementById('zonaLogin').style.display = 'block';
+  document.getElementById('zonaApp').style.display = 'none';
+}
+
+function mostrarApp(){
+  document.getElementById('zonaLogin').style.display = 'none';
+  document.getElementById('zonaApp').style.display = 'block';
+
+  renderizar();
+}
+
+
+function publicar(){
+
+  let texto = document.getElementById('texto').value;
+
+  if(texto === '') return;
+
+  let tweets = JSON.parse(localStorage.getItem('tweets') || '[]');
+
+  tweets.push({
+    usuario: usuarioActual,
+    texto: texto
+  });
+
+  localStorage.setItem('tweets', JSON.stringify(tweets));
+
+  document.getElementById('texto').value = '';
+
+  renderizar(); //importante para que se vea el neuvo tweet
+}
+
+function renderizar(){
+
+  let timeline = document.getElementById('timeline');
+
+  timeline.innerHTML = '';
+
+  let tweets = JSON.parse(localStorage.getItem('tweets') || '[]');
+
+  tweets.forEach((t, i) => {
+
+    let div = document.createElement('div');
+    div.className = 'tweet';
+
+    let usuario = document.createElement('div');
+    usuario.className = 'usuario';
+    usuario.innerText = t.usuario;
+
+    let texto = document.createElement('div');
+    texto.innerText = t.texto;
+
+    div.appendChild(usuario);
+    div.appendChild(texto);
+
+    // si creador es el actual puede borrar
+    if(t.usuario === usuarioActual){
+      let btnEliminar = document.createElement('button');
+      btnEliminar.innerText = 'Eliminar';
+      btnEliminar.onclick = ()=>{
+        let tweets = JSON.parse(localStorage.getItem('tweets') || '[]');
+        tweets.splice(i, 1);
+        localStorage.setItem('tweets', JSON.stringify(tweets));
+
+        renderizar();
+      };
+
+      div.appendChild(btnEliminar);
+    }
+    timeline.appendChild(div);
+  });
+}
+
+function exportarJSON(){
+
+  let tweets = JSON.parse(localStorage.getItem('tweets') || '[]');
+  let contenido = JSON.stringify(tweets, null, 2);
+  let archivo = new Blob([contenido], { type: 'application/json' });
+  let enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = 'tweets.json';
+  enlace.click();
+}
+
+function borrarTodo(){
+
+  if(confirm('¿Seguro que quieres borrar TODO?')){
+
+    localStorage.removeItem('usuarios');
+    localStorage.removeItem('tweets');
+
+    alert('Datos eliminados');
+
+    location.reload();
+  }
+}
+
+</script>
+
+</body>
+</html>

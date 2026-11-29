@@ -1,0 +1,28 @@
+<!ELEMENT videojuegos (videojuego+)>
+
+<!ELEMENT videojuego (titulo, genero, imagenes, descripcion, precio, precioConDescuento, unidadesEnStock, unidadesVendidas, valorTotalOpiniones, opiniones)>
+<!ATTLIST videojuego anyo CDATA #REQUIRED>
+
+<!ELEMENT titulo (#PCDATA)>
+<!ELEMENT genero (#PCDATA)>
+
+<!ELEMENT imagenes (imagen+)>
+<!ELEMENT imagen (#PCDATA)>
+
+<!ELEMENT descripcion (#PCDATA)>
+
+<!ELEMENT precio (#PCDATA)>
+<!ELEMENT precioConDescuento (#PCDATA)>
+
+<!ELEMENT unidadesEnStock (#PCDATA)>
+<!ELEMENT unidadesVendidas (#PCDATA)>
+
+<!ELEMENT valorTotalOpiniones (#PCDATA)>
+
+<!ELEMENT opiniones (opinion+)>
+
+<!ELEMENT opinion (autor, fecha, nota, texto)>
+<!ELEMENT autor (#PCDATA)>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT nota (#PCDATA)>
+<!ELEMENT texto (#PCDATA)>

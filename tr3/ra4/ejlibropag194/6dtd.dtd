@@ -1,0 +1,10 @@
+<!ELEMENT gimnasio (persona+)>
+
+<!ELEMENT persona (nombre_apellidos, telefono*, email+, socio)>
+<!ATTLIST persona genero CDATA #REQUIRED>
+<!ATTLIST persona id CDATA #REQUIRED>
+
+<!ELEMENT nombre_apellidos (#PCDATA)>
+<!ELEMENT telefono (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT socio (#PCDATA)>

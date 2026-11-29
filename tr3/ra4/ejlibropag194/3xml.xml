@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<calificaciones>
+    <alumno>
+        <datos>
+            <nombre>Felipe</nombre>
+            <apellidos>Pascual</apellidos>
+        </datos>
+        <materia nombre="OACE">
+            <cuestionario>4</cuestionario>
+            <tareas>8</tareas>
+        </materia>
+        <materia nombre="EEE">
+            <cuestionario>7</cuestionario>
+            <tareas>6</tareas>
+        </materia>
+        <materia nombre="Base de datos">
+            <cuestionario>8</cuestionario>
+            <tareas>7</tareas>
+        </materia>
+    </alumno>
+
+    <alumno>
+        <datos>
+            <nombre>María</nombre>
+            <apellidos>García</apellidos>
+        </datos>
+        <materia nombre="OACE">
+            <cuestionario>9</cuestionario>
+            <tareas>2</tareas>
+        </materia>
+        <materia nombre="EEE">
+            <cuestionario>9</cuestionario>
+            <tareas>6</tareas>
+        </materia>
+        <materia nombre="Base de datos">
+            <cuestionario>7</cuestionario>
+            <tareas>8</tareas>
+        </materia>
+    </alumno>
+</calificaciones>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamiferos>
+    <animal>
+        <nombre>León</nombre>
+        <especie>Panthera leo</especie>
+        <habitat>Sabana</habitat>
+        <alimentacion>Carnívoro</alimentacion>
+        <edad>8</edad>
+    </animal>
+    <animal>
+        <nombre>Elefante</nombre>
+        <especie>Loxodonta africana</especie>
+        <habitat>Sabana</habitat>
+        <alimentacion>Herbívoro</alimentacion>
+        <edad>25</edad>
+    </animal>
+    <animal>
+        <nombre>Delfín</nombre>
+        <especie>Delphinus delphis</especie>
+        <habitat>Océano</habitat>
+        <alimentacion>Carnívoro</alimentacion>
+        <edad>12</edad>
+    </animal>
+</mamiferos>

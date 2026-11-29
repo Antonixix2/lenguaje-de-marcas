@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    
+    <h1>Formulario de datos</h1>
+
+    <form action="ejerciciophp.php"    method="post">
+
+        <p>
+            <label for="nombre">Nombre: </label><br>
+            <input type="text" id="nombre" name="nombre" required>
+        </p>
+
+        <p>
+
+            <label for="email">Correo electronico: </label><br>
+            <input type="email" id="email" name="email" required>
+
+        </p>
+
+        <p> Turno: </p>
+        <form>
+            <input type="radio" id="mañana" name="Turno" value="mañana">
+            <label for="mañana">Mañana</label><br>
+            <input type="radio" id="tarde" name="Turno" value="tarde">
+            <label for="tarde">Tarde</label><br>
+        </form> 
+
+        <p> Tipo: </p>
+        <form>
+            <input type="radio" id="presencial" name="Tipo" value="presencial">
+            <label for="presencial">Presencial</label><br>
+            <input type="radio" id="semipresencial" name="Tipo" value="semipresencial">
+            <label for="semipresencial">Semipresencial</label><br>
+        </form> 
+
+        <p>Elige asignaturas</p>
+
+        <form action="ejerciciophp.php">
+            <input type="checkbox" id="asignatura1" name="asignatura1" value="Mates">
+            <label for="asignatura1"> Matematicas</label><br>
+            <input type="checkbox" id="asignatura2" name="asignatura2" value="Sociales">
+            <label for="asignatura2"> Sociales</label><br>
+            <input type="checkbox" id="asignatura3" name="asignatura3" value="Musica">
+            <label for="asignatura3"> Musica</label><br>
+            <input type="checkbox" id="asignatura4" name="asignatura4" value="Quimica">
+            <label for="asignatura4"> Quimica</label><br><br>
+        </form> 
+
+        <p>
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar</button>
+        </p>
+
+    </form>
+
+</body>
+</html>

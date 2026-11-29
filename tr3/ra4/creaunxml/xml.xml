@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE árbol [
+<!ELEMENT árbol (especie)+>
+<!ELEMENT especie (nombre,variedad,(origen)+,color_fruto,(maduración)+,(riego)?,(precio)?)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT variedad (#PCDATA)>
+<!ELEMENT origen (#PCDATA)>
+<!ELEMENT color_fruto (#PCDATA)>
+<!ELEMENT maduración (#PCDATA)>
+<!ELEMENT riego (#PCDATA)>
+<!ELEMENT precio (#PCDATA)>
+]>
+
+<árbol>
+    <especie>
+        <nombre>Manzano</nombre>
+        <variedad>Golden</variedad>
+        <origen>España</origen>
+        <origen>Francia</origen>
+        <color_fruto>Amarillo</color_fruto>
+        <maduración>Septiembre</maduración>
+        <maduración>Octubre</maduración>
+        <riego>Moderado</riego>
+        <precio>15.5</precio>
+    </especie>
+
+    <especie>
+        <nombre>Naranjo</nombre>
+        <variedad>Valencia</variedad>
+        <origen>España</origen>
+        <color_fruto>Naranja</color_fruto>
+        <maduración>Noviembre</maduración>
+    </especie>
+</árbol>

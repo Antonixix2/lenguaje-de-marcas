@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Moviles>
+    
+    <Movil>
+        <Modelo>Galaxy S24</Modelo>
+        <precio>899</precio>
+        <Fabricante>Samsung</Fabricante>
+        <color>Negro</color>
+    </Movil>
+
+    <Movil>
+        <Modelo>iPhone 15</Modelo>
+        <precio>1099</precio>
+        <Fabricante>Apple</Fabricante>
+        <color>Blanco</color>
+    </Movil>
+
+    <Movil>
+        <Modelo>Xiaomi 14</Modelo>
+        <precio>699</precio>
+        <Fabricante>Xiaomi</Fabricante>
+        <color>Azul</color>
+    </Movil>
+
+</Moviles>

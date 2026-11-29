@@ -1,0 +1,49 @@
+* { margin: 0; padding: 0; }
+
+nav>ul>li>a { text-decoration:none; }
+nav>ul>li>a:hover { 
+    color: black; 
+    font-family: "Courier New";
+    font-weight: bold;             
+    font-size: 20px;
+}
+
+nav{
+background: #CC99FF;
+padding: 10px 80px;
+font: bold 15px verdana, calibri;
+position: relative; }
+
+nav ul {
+display: flex;
+list-style: none;
+justify-content: space-between;}
+
+nav li ul
+{
+position:absolute;
+display: block;
+z-index:2;
+list-style:none; 
+margin-left:-10px;
+top: 38px;
+height:0px;
+overflow:hidden;
+-webkit-transition:height 0.4s linear;
+-moz-transition:height 0.4s linear;
+-o-transition:height 0.4s linear;
+transition:height 0.4s linear;
+width: 180px;
+} 
+
+nav li:hover ul { height:200px; }
+
+nav li ul li { background-color: #ff5733; padding: 15px;}
+nav li ul li:hover { background-color: #444; }
+nav ul li a { text-decoration: none;}
+
+nav li ul a
+{
+color:#fff;
+text-decoration:none;
+} 

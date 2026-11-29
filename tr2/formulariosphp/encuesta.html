@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta de satisfacción</title>
+</head>
+<body>
+
+<form method="post" action="resultadoencuesta.php">
+
+    <label for="producto">Producto</label><br>
+    <select id="producto" name="producto" required>
+        <option value="">Seleccione un producto</option>
+        <option value="Producto A">Producto A</option>
+        <option value="Producto B">Producto B</option>
+        <option value="Producto C">Producto C</option>
+    </select>
+    <br><br>
+
+    <label for="valoracion">Valoración (1 a 10)</label><br>
+    <input type="range" id="valoracion" name="valoracion" min="1" max="10" value="5"
+           oninput="valoracionOutput.value = this.value">
+    <output name="valoracionOutput">5</output>
+    <br><br>
+
+    <label for="recomendar">Probabilidad de recomendar (1 a 10)</label><br>
+    <input type="range" id="recomendar" name="recomendar" min="1" max="10" value="5"
+           oninput="recomendarOutput.value = this.value">
+    <output name="recomendarOutput">5</output>
+    <br><br>
+
+    <label for="comentarios">Comentarios</label><br>
+    <textarea id="comentarios" name="comentarios" maxlength="200"></textarea>
+    <br><br>
+
+    <button type="submit">Enviar encuesta</button>
+
+</form>
+
+</body>
+</html>

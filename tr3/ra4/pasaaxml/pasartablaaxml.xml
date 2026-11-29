@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<frutas>
+    <fruta>
+        <nombre>Litchi</nombre>
+        <variedad>kway may pink</variedad>
+        <ciudadorigen>Filipinas</ciudadorigen>
+        <colorfruto>Rosa</colorfruto>
+        <maruracion>Agosto</maruracion>
+        <riego>Diario</riego>
+        <preciokg>3,50</preciokg>
+    </fruta>
+    <fruta>
+        <nombre>Longan</nombre>
+        <variedad>Champoo</variedad>
+        <ciudadorigen>China</ciudadorigen>
+        <colorfruto>Marrón</colorfruto>
+        <maruracion>Octubre</maruracion>
+        <riego>Diario</riego>
+        <preciokg>2,50</preciokg>
+    </fruta>
+    <fruta>
+        <nombre>Litchi</nombre>
+        <variedad>Mauritius</variedad>
+        <ciudadorigen>Florida</ciudadorigen>
+        <colorfruto>Rojo</colorfruto>
+        <maruracion>Agosto</maruracion>
+        <riego>Diario</riego>
+        <preciokg>3</preciokg>
+    </fruta>
+</frutas>

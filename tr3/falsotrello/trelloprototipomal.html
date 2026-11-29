@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mini Trello</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div id="zonaLogin">
+  <h2>Acceso</h2>
+  <input id="usuario" placeholder="Usuario"><br>
+  <input id="clave" type="password" placeholder="Contraseña"><br>
+  <button onclick="registrar()">Registrarse</button>
+  <button onclick="iniciarSesion()">Entrar</button>
+</div>
+
+<div id="zonaApp" style="display:none">
+  <h2>Mini Trello</h2>
+
+  <button onclick="cerrarSesion()">Salir</button>
+  <button onclick="agregarColumna()">+ Columna</button>
+  <button onclick="exportarJSON()">Exportar JSON</button>
+
+  <div class="tablero" id="tablero"></div>
+</div>
+
+<script>
+
+let usuarioActual = null;
+
+function obtenerUsuarios(){
+  return JSON.parse(localStorage.getItem('usuarios') || '{}');
+}
+
+function guardarUsuarios(usuarios){
+  localStorage.setItem('usuarios', JSON.stringify(usuarios));
+}
+
+function registrar(){
+  let usuarios = obtenerUsuarios();
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u]){
+    alert('El usuario ya existe');
+    return;
+  }
+
+  usuarios[u] = { clave: c, datos: [] };
+  guardarUsuarios(usuarios);
+  alert('Usuario creado');
+}
+
+function iniciarSesion(){
+  let usuarios = obtenerUsuarios();
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u] && usuarios[u].clave === c){
+    usuarioActual = u;
+    mostrarApp();
+  } else {
+    alert('Credenciales incorrectas');
+  }
+}
+
+function cerrarSesion(){
+  usuarioActual = null;
+  document.getElementById('zonaLogin').style.display = 'block';
+  document.getElementById('zonaApp').style.display = 'none';
+}
+
+function mostrarApp(){
+  document.getElementById('zonaLogin').style.display = 'none';
+  document.getElementById('zonaApp').style.display = 'block';
+  renderizar();
+}
+
+function obtenerDatos(){
+  let usuarios = obtenerUsuarios();
+  return usuarios[usuarioActual].datos;
+}
+
+function guardarDatos(datos){
+  let usuarios = obtenerUsuarios();
+  usuarios[usuarioActual].datos = datos;
+  guardarUsuarios(usuarios);
+}
+
+function agregarColumna(){
+  let datos = obtenerDatos();
+  datos.push({ nombre: 'Columna', tarjetas: [] });
+  guardarDatos(datos);
+  renderizar();
+}
+
+function agregarTarjeta(i){
+  let datos = obtenerDatos();
+  datos[i].tarjetas.push('Nueva tarjeta');
+  guardarDatos(datos);
+  renderizar();
+}
+
+function renderizar(){
+  let tablero = document.getElementById('tablero');
+  tablero.innerHTML = '';
+
+  let datos = obtenerDatos();
+  
+  datos.forEach((columna, i)=>{
+    let div = document.createElement('div');
+    div.className = 'columna';
+
+    // 🔹 Título + contador
+    let titulo = document.createElement('h3');
+    titulo.contentEditable = true;
+    titulo.innerText = columna.nombre + ' (' + columna.tarjetas.length + ')';
+
+    titulo.onblur = ()=>{
+      let datos = obtenerDatos();
+      datos[i].nombre = titulo.innerText.split(' (')[0];
+      guardarDatos(datos);
+    };
+
+    div.appendChild(titulo);
+
+    columna.tarjetas.forEach((tarjeta, j)=>{
+      let divTarjeta = document.createElement('div');
+      divTarjeta.className = 'tarjeta';
+
+      let texto = document.createElement('div');
+      texto.contentEditable = true;
+      texto.innerText = tarjeta;
+
+      texto.onblur = ()=>{
+        let datos = obtenerDatos();
+        datos[i].tarjetas[j] = texto.innerText;
+        guardarDatos(datos);
+      };
+
+      divTarjeta.appendChild(texto);
+
+      // 🔹 Botón eliminar
+      let btnEliminar = document.createElement('button');
+      btnEliminar.innerText = 'Eliminar';
+      btnEliminar.onclick = ()=>{
+        let datos = obtenerDatos();
+        datos[i].tarjetas.splice(j, 1);
+        guardarDatos(datos);
+        renderizar();
+      };
+
+      // 🔹 Botón mover
+      let btnMover = document.createElement('button');
+      btnMover.innerText = 'Mover →';
+      btnMover.onclick = ()=>{
+        let datos = obtenerDatos();
+
+        let tarjetaMover = datos[i].tarjetas[j];
+        datos[i].tarjetas.splice(j, 1);
+
+        if(datos[i+1]){
+          datos[i+1].tarjetas.push(tarjetaMover);
+        }
+
+        guardarDatos(datos);
+        renderizar();
+      };
+
+      divTarjeta.appendChild(btnEliminar);
+      divTarjeta.appendChild(btnMover);
+
+      div.appendChild(divTarjeta);
+    });
+
+    let boton = document.createElement('button');
+    boton.innerText = '+ tarjeta';
+    boton.onclick = ()=> agregarTarjeta(i);
+
+    div.appendChild(boton);
+    tablero.appendChild(div);
+  });
+}
+
+//parte de exportar la ha hecho chat, me faltaba forzar el enlace
+
+function exportarJSON(){
+  let datos = obtenerDatos();
+  let contenido = JSON.stringify(datos, null, 2);
+
+  let archivo = new Blob([contenido], { type: 'application/json' });
+
+  let enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = 'tablero.json';
+  enlace.click();
+}
+
+</script>
+
+</body>
+</html>

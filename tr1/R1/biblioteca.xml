@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<biblioteca>
+    <libro>
+        <titulo>Lenguajes de marcas</titulo>
+        <autor>Autor 1</autor>
+    </libro>
+    <libro>
+        <titulo>Programación en Python</titulo>
+        <autor>Autor 2</autor>
+    </libro>
+</biblioteca>

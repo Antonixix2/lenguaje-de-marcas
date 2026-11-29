@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mini Trello</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div id="zonaLogin">
+  <h2>Acceso</h2>
+  <input id="usuario" placeholder="Usuario"><br>
+  <input id="clave" type="password" placeholder="Contraseña"><br>
+  <button onclick="registrar()">Registrarse</button>
+  <button onclick="iniciarSesion()">Entrar</button>
+</div>
+
+<div id="zonaApp" style="display:none">
+  <h2>Mini Trello</h2>
+
+  <button onclick="cerrarSesion()">Salir</button>
+  <button onclick="exportarJSON()">Exportar JSON</button>
+
+  <div class="tablero" id="tablero"></div>
+</div>
+
+<script>
+
+let usuarioActual = null;
+
+function obtenerUsuarios(){
+  return JSON.parse(localStorage.getItem('usuarios') || '{}');
+}
+
+function guardarUsuarios(usuarios){
+  localStorage.setItem('usuarios', JSON.stringify(usuarios));
+}
+
+function registrar(){
+  let usuarios = obtenerUsuarios();
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u]){
+    alert('El usuario ya existe');
+    return;
+  }
+
+  // crear las 2 columnas
+  usuarios[u] = {
+    clave: c,
+    datos: [
+      { nombre: 'En proceso', tarjetas: [] },
+      { nombre: 'Finalizado', tarjetas: [] }
+    ]
+  };
+
+  guardarUsuarios(usuarios);
+  alert('Usuario creado');
+}
+
+function iniciarSesion(){
+  let usuarios = obtenerUsuarios();
+  let u = document.getElementById('usuario').value;
+  let c = document.getElementById('clave').value;
+
+  if(usuarios[u] && usuarios[u].clave === c){
+    usuarioActual = u;
+    mostrarApp();
+  } else {
+    alert('Credenciales incorrectas');
+  }
+}
+
+function cerrarSesion(){
+  usuarioActual = null;
+  document.getElementById('zonaLogin').style.display = 'block';
+  document.getElementById('zonaApp').style.display = 'none';
+}
+
+function mostrarApp(){
+  document.getElementById('zonaLogin').style.display = 'none';
+  document.getElementById('zonaApp').style.display = 'block';
+  renderizar();
+}
+
+function obtenerDatos(){
+  let usuarios = obtenerUsuarios();
+  return usuarios[usuarioActual].datos;
+}
+
+function guardarDatos(datos){
+  let usuarios = obtenerUsuarios();
+  usuarios[usuarioActual].datos = datos;
+  guardarUsuarios(usuarios);
+}
+
+function agregarTarjeta(){
+  let datos = obtenerDatos();
+  datos[0].tarjetas.push('Nueva tarea');
+  guardarDatos(datos); //aqui guarda todo
+  renderizar();
+}
+
+function renderizar(){
+  let tablero = document.getElementById('tablero');
+  tablero.innerHTML = '';
+
+  let datos = obtenerDatos();
+
+  datos.forEach((columna, i)=>{
+    let div = document.createElement('div');
+    div.className = 'columna';
+
+    let titulo = document.createElement('h3');
+    titulo.innerText = columna.nombre + ' (' + columna.tarjetas.length + ')';
+    div.appendChild(titulo);
+
+    columna.tarjetas.forEach((tarjeta, j)=>{
+      let divTarjeta = document.createElement('div');
+      divTarjeta.className = 'tarjeta';
+
+      let texto = document.createElement('div');
+      texto.contentEditable = true;
+      texto.innerText = tarjeta;
+
+      texto.onblur = ()=>{
+        let datos = obtenerDatos();
+        datos[i].tarjetas[j] = texto.innerText;
+        guardarDatos(datos);
+      };
+
+      divTarjeta.appendChild(texto);
+
+      // eliminar
+      let btnEliminar = document.createElement('button');
+      btnEliminar.innerText = 'Eliminar';
+      btnEliminar.onclick = ()=>{
+        let datos = obtenerDatos();
+        datos[i].tarjetas.splice(j, 1);
+        guardarDatos(datos);//actualizar si no no borras
+        renderizar();
+      };
+
+      divTarjeta.appendChild(btnEliminar);
+
+      // mover si 0 en proceso si 1 a finalizado
+      if(i === 0){
+        let btnMover = document.createElement('button');
+        btnMover.innerText = 'Finalizar';
+        btnMover.onclick = ()=>{
+          let datos = obtenerDatos();
+
+          let t = datos[0].tarjetas[j];
+          datos[0].tarjetas.splice(j, 1);
+          datos[1].tarjetas.push(t);
+
+          guardarDatos(datos);
+          renderizar();
+        };
+        divTarjeta.appendChild(btnMover);
+      }
+
+      if(i === 1){
+        let btnMover = document.createElement('button');
+        btnMover.innerText = 'Volver';
+        btnMover.onclick = ()=>{
+          let datos = obtenerDatos();
+
+          let t = datos[1].tarjetas[j];
+          datos[1].tarjetas.splice(j, 1);
+          datos[0].tarjetas.push(t);
+
+          guardarDatos(datos);
+          renderizar();
+        };
+        divTarjeta.appendChild(btnMover);
+      }
+
+      div.appendChild(divTarjeta);
+    });
+
+    // boton añadir cosas
+    if(i === 0){
+      let boton = document.createElement('button');
+      boton.innerText = '+ tarea';
+      boton.onclick = ()=> agregarTarjeta();
+      div.appendChild(boton);
+    }
+
+    tablero.appendChild(div);
+  });
+}
+
+function exportarJSON(){
+  let datos = obtenerDatos();
+  let contenido = JSON.stringify(datos, null, 2);
+
+  let archivo = new Blob([contenido], { type: 'application/json' });
+
+  let enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = 'tablero.json';
+  enlace.click(); // forzar el click
+}
+
+</script>
+
+</body>
+</html>

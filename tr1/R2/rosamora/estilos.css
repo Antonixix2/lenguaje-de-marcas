@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --granate: #993333;
+    --rosa: #ff99cc;
+    --amarillo: #ffcc00;
+}
+
+body {
+    background: #6b6b2c;
+    margin-top: 20px;
+    font-family: Arial;
+}
+
+.contenedor {
+    width: 1000px;
+    margin: auto;
+    background: white;
+    box-shadow: 0 0 10px black;
+}
+
+header img {
+    width: 100%;
+    display: block;
+}
+
+nav {
+    background: var(--granate);
+}
+
+nav > ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav > ul > li {
+    position: relative;
+}
+
+nav a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+nav > ul > li > a:hover {
+    font-family: "Courier New";
+    font-size: 20px;
+}
+
+nav li ul {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 180px;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.4s;
+    z-index: 2;
+}
+
+nav li:hover ul {
+    height: auto;
+}
+
+nav li ul li {
+    padding: 10px;
+}
+
+nav li ul li:nth-child(odd) {
+    background: var(--rosa);
+}
+
+nav li ul li:nth-child(even) {
+    background: var(--amarillo);
+}
+
+nav li ul li:hover {
+    background: var(--granate);
+}
+
+nav li ul li a {
+    color: black;
+}
+
+nav li ul li:hover a {
+    color: var(--amarillo);
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.titulo {
+    text-align: center;
+    color: var(--granate);
+    margin: 20px 0;
+}
+
+.img-border {
+    border: 2px solid var(--granate);
+    width: 100%;
+}
+
+.texto-base {
+    font-size: 14px;
+    text-align: justify;
+}
+
+.contenido {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.texto { width: 60%; }
+.imagen { width: 40%; }
+.imagen img { width: 100%; border: 2px solid var(--granate); }
+
+.grid {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.card {
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border: 2px solid var(--granate);
+}
+
+.card h3 {
+    color: orange;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 14px;
+    text-align: justify;
+}
+
+.card span {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.grid .card { width: 23%; }
+
+.grid3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.grid3 .card { width: 32%; }
+
+.texto-linea { padding: 20px; }
+.imagenes-linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.imagenes-linea img {
+    width: 32%;
+    border: 2px solid var(--granate);
+}
+
+.card-top {
+    width: 23%;
+    text-align: center;
+}
+.card-top img {
+    width: 100%;
+    border: 2px solid var(--granate);
+}
+
+.imagenes-zapatos,
+.grid-pendientes,
+.grid-abrigos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.imagenes-zapatos img,
+.grid-pendientes img {
+    width: 23%;
+    margin-bottom: 20px;
+    border: 2px solid var(--granate);
+}
+
+.grid-abrigos img {
+    width: 32%;
+    margin-bottom: 20px;
+    border: 2px solid var(--granate);
+}
+
+.bloque-cortos,
+.bloque-largos,
+.bloque-noticias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.img-izq, .img-der { width: 30%; }
+.img-izq img, .img-der img { width: 100%; border: 2px solid var(--granate); }
+
+.texto-cortos { width: 35%; }
+.texto-cortos h3 {
+    color: orange;
+    text-align: center;
+}
+
+.img-largos { width: 45%; }
+.img-largos img { width: 100%; border: 2px solid var(--granate); }
+
+.texto-largos { width: 50%; }
+.texto-largos h2 { color: var(--granate); }
+.texto-largos h3 { color: orange; }
+
+.img-noticias { width: 45%; }
+.img-noticias img { width: 100%; border: 2px solid var(--granate); }
+
+.titulo-noticias { width: 50%; }
+.titulo-noticias h2 {
+    color: var(--granate);
+    text-align: center;
+}
+
+.texto-noticias {
+    padding: 20px;
+    font-size: 14px;
+    text-align: justify;
+}
+
+.contenedor::after {
+    content: "";
+    display: block;
+    height: 80px;
+    background: linear-gradient(#f4a6a6, #e58c8c);
+}
+
+h2 {
+    text-align: center;
+    color: #993333;
+    margin: 20px 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 30px;
+}

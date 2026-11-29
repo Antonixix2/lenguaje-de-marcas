@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Actividades JavaScript</title>
+</head>
+
+<body>
+<h1>Actividades JavaScript</h1>
+
+<script>
+// ==============================
+// ACTIVIDAD 1 — PAR O IMPAR
+// ==============================
+let numero = Number(prompt("Introduce un número:"));
+
+if (numero % 2 === 0) {
+    console.log("Es par");
+} else {
+    console.log("Es impar");
+}
+
+
+// ==============================
+// ACTIVIDAD 2 — NOTA FINAL
+// ==============================
+let nota = Number(prompt("Introduce la nota:"));
+
+if (nota >= 9) {
+    console.log("Sobresaliente");
+} else if (nota >= 7) {
+    console.log("Notable");
+} else if (nota >= 5) {
+    console.log("Aprobado");
+} else {
+    console.log("Suspenso");
+}
+
+
+// ==============================
+// ACTIVIDAD 3 — LISTA DE NOMBRES
+// ==============================
+let nombre = "";
+
+while (nombre !== "fin") {
+    nombre = prompt("Introduce un nombre (escribe 'fin' para terminar):");
+    if (nombre !== "fin") {
+        console.log(nombre);
+    }
+}
+
+
+// ==============================
+// ACTIVIDAD 4 — TABLA DEL 5
+// ==============================
+// Corrección: se usan backticks (`) para ${}
+
+for (let i = 1; i <= 10; i++) {
+    console.log(`5 x ${i} = ${5 * i}`);
+}
+</script>
+
+</body>
+</html>

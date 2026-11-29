@@ -1,0 +1,33 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <xsd:element name="listaalumnos">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="alumno" maxOccurs="unbounded">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element name="nombre" type="xsd:string"/>
+                            <xsd:element name="ap1" type="xsd:string"/>
+                            <xsd:element name="ap2" type="xsd:string" minOccurs="0"/>
+                            <xsd:element name="edad" minOccurs="0">
+                                <xsd:simpleType>
+                                    <xsd:restriction base="xsd:positiveInteger"/>
+                                </xsd:simpleType>
+                            </xsd:element>
+                        </xsd:sequence>
+
+                        <xsd:attribute name="dni" use="required">
+                            <xsd:simpleType>
+                                <xsd:restriction base="xsd:string">
+                                    <xsd:pattern value="\d{7,8}[A-Za-z]"/>
+                                </xsd:restriction>
+                            </xsd:simpleType>
+                        </xsd:attribute>
+
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>
